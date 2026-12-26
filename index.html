@@ -3,165 +3,373 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THE PEAK MUSIC | LIVE CONTROL</title>
+<title>THE PEAK MUSIC — TOP 10 Control</title>
+
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;padding:30px 15px;
-background:#08090b;color:#f5f5f5;
-font-family:Arial, sans-serif;
+:root {
+color-scheme: dark;
+--gold: #d6ad55;
+--bg: #08090b;
+--panel: #111317;
+--line: #292c32;
+--muted: #9297a1;
 }
-main{max-width:850px;margin:auto}
-header{text-align:center;margin-bottom:28px}
-h1{letter-spacing:4px;font-size:30px;margin:5px}
-h1 span{color:#d6ad55}
-.subtitle{color:#929292;font-size:12px;letter-spacing:2px}
-.panel{
-background:#121418;border:1px solid #303036;
-border-radius:16px;padding:20px;
+
+* {
+box-sizing: border-box;
 }
-.heading,.artist{
-display:grid;
-grid-template-columns:65px 1fr 90px;
-gap:12px;align-items:center;
+
+body {
+margin: 0;
+min-height: 100vh;
+background: radial-gradient(ellipse at top, #17191e 0%, var(--bg) 58%);
+color: #f4f4f5;
+font-family: Inter, Segoe UI, Arial, sans-serif;
+padding: 8px;
 }
-.heading{
-color:#888;font-size:11px;
-padding:8px 5px 15px;
-letter-spacing:1px;
+
+.wrap {
+width: 100%;
+max-width: 820px;
+margin: 0 auto;
 }
-.artist{
-padding:10px 5px;
-border-top:1px solid #292b30;
+
+header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+margin-bottom: 7px;
 }
-.number{
-font-size:25px;font-weight:bold;
-text-align:center;color:#bbb;
+
+.brand {
+letter-spacing: .12em;
+font-weight: 900;
+font-size: clamp(17px, 3vw, 24px);
 }
-.artist:nth-child(2) .number{color:#e0b84e}
-.artist:nth-child(3) .number{color:#c3cbd3}
-.artist:nth-child(4) .number{color:#bd8657}
-input{
-width:100%;padding:14px;
-background:#090a0d;color:white;
-border:1px solid #363940;
-border-radius:9px;font-size:15px;
-outline:none;
+
+.brand span {
+color: var(--gold);
 }
-input:focus{border-color:#d6ad55}
-input::placeholder{color:#777}
-.buttons{display:flex;flex-direction:column;gap:5px}
-button{
-background:#202329;color:white;
-border:1px solid #41434a;
-border-radius:7px;padding:7px;
-font-size:18px;cursor:pointer;
+
+.tag {
+border: 1px solid #315d43;
+background: #102318;
+color: #8ee0a9;
+border-radius: 999px;
+padding: 5px 8px;
+font-size: 9px;
+font-weight: 800;
+letter-spacing: .08em;
+white-space: nowrap;
 }
-button:hover{border-color:#d6ad55;color:#d6ad55}
-button:disabled{opacity:.2;cursor:default}
-.footer{
-margin-top:20px;text-align:center;
-color:#888;font-size:12px;
+
+.sub {
+color: var(--muted);
+font-size: 10px;
+margin: 0 0 7px;
 }
-.clear{
-margin-top:15px;padding:10px 18px;
-font-size:12px;
+
+.panel {
+background: rgba(17,19,23,.96);
+border: 1px solid var(--line);
+border-radius: 12px;
+padding: 8px;
+box-shadow: 0 10px 30px #0008;
 }
-@media(max-width:500px){
-.heading,.artist{grid-template-columns:42px 1fr 65px;gap:7px}
-.number{font-size:20px}
-input{padding:12px 8px;font-size:13px}
+
+.headrow {
+display: grid;
+grid-template-columns: 38px minmax(0,1fr) 58px;
+gap: 6px;
+padding: 0 4px 5px;
+color: #777d87;
+font-size: 9px;
+font-weight: 800;
+letter-spacing: .10em;
 }
+
+.entry {
+display: grid;
+grid-template-columns: 38px minmax(0,1fr) 58px;
+gap: 6px;
+align-items: center;
+padding: 4px;
+border-top: 1px solid #25282e;
+}
+
+.rank {
+font-size: 19px;
+font-weight: 900;
+color: #b6bac2;
+text-align: center;
+font-variant-numeric: tabular-nums;
+}
+
+.entry:nth-of-type(2) .rank {
+color: var(--gold);
+}
+
+.entry:nth-of-type(3) .rank {
+color: #c2c8d0;
+}
+
+.entry:nth-of-type(4) .rank {
+color: #b98258;
+}
+
+input {
+width: 100%;
+min-width: 0;
+border: 1px solid #30343c;
+background: #090a0d;
+color: #fff;
+border-radius: 7px;
+padding: 7px 8px;
+font-size: 13px;
+outline: none;
+}
+
+input:focus {
+border-color: var(--gold);
+background: #0d0e12;
+}
+
+input::placeholder {
+color: #626873;
+}
+
+.moves {
+display: flex;
+flex-direction: column;
+gap: 3px;
+align-items: center;
+}
+
+button {
+border: 1px solid #343943;
+background: #1b1e24;
+color: #e7e8eb;
+border-radius: 5px;
+width: 27px;
+height: 21px;
+cursor: pointer;
+font-size: 14px;
+font-weight: 700;
+line-height: 1;
+}
+
+button:hover:not(:disabled) {
+border-color: var(--gold);
+color: var(--gold);
+background: #25231d;
+}
+
+button:disabled {
+opacity: .22;
+cursor: not-allowed;
+}
+
+.actions {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 6px;
+margin-top: 8px;
+flex-wrap: wrap;
+}
+
+.status {
+color: #858b95;
+font-size: 9px;
+}
+
+.clear {
+width: auto;
+height: auto;
+padding: 7px 9px;
+font-size: 10px;
+letter-spacing: .03em;
+}
+
+.note {
+color: #727883;
+font-size: 9px;
+line-height: 1.4;
+margin: 7px 3px 0;
+}
+
 </style>
 </head>
+
 <body>
-<main>
+
+<div class="wrap">
+
 <header>
-<h1>THE PEAK <span>MUSIC</span></h1>
-<div class="subtitle">OFFICIAL LIVE CONTROL · TOP 10</div>
+<div class="brand">THE PEAK <span>MUSIC</span></div>
+<div class="tag">● LIVE CONTROL</div>
 </header>
-<section class="panel">
-<div class="heading">
+
+<p class="sub">
+TOP 10 · Escribe los nombres y mueve a cada artista con las flechas.
+</p>
+
+<main class="panel">
+
+<div class="headrow">
 <div>PUESTO</div>
 <div>ARTISTA</div>
-<div>MOVER</div>
+<div style="text-align:center">MOVER</div>
 </div>
+
 <div id="ranking"></div>
-<div class="footer" id="status">GUARDADO AUTOMÁTICO ACTIVADO</div>
-<center>
-<button class="clear" onclick="clearRanking()">LIMPIAR TOP 10</button>
-</center>
-</section>
+
+<div class="actions">
+<span class="status" id="status">
+Los cambios se guardan automáticamente en este ordenador.
+</span>
+
+<button class="clear" id="clear" type="button">
+Limpiar nombres
+</button>
+</div>
+
 </main>
+
+<p class="note">
+Los números del 1 al 10 permanecen fijos.
+Las flechas intercambian únicamente los nombres de los artistas.
+Los nombres se guardan automáticamente en este navegador.
+</p>
+
+</div>
+
 <script>
-const KEY="peak_music_ranking";
-let artists=Array(10).fill("");
-try{
-const saved=JSON.parse(localStorage.getItem(KEY));
-if(Array.isArray(saved)&&saved.length===10) artists=saved;
-}catch(e){}
+(() => {
 
-function save(){
-localStorage.setItem(KEY,JSON.stringify(artists));
-document.getElementById("status").textContent=
-"✓ CAMBIOS GUARDADOS AUTOMÁTICAMENTE";
+const KEY = 'the-peak-music-top10-v1';
+
+let artists = Array(10).fill('');
+
+try {
+const saved = JSON.parse(localStorage.getItem(KEY));
+
+if (Array.isArray(saved) && saved.length === 10) {
+artists = saved.map(x => String(x ?? ''));
+}
+} catch (_) {}
+
+const root = document.getElementById('ranking');
+const status = document.getElementById('status');
+
+function save() {
+try {
+localStorage.setItem(KEY, JSON.stringify(artists));
+status.textContent =
+'✓ Guardado automáticamente en este ordenador.';
+} catch (_) {
+status.textContent =
+'No se pudo guardar en el navegador.';
+}
 }
 
-function render(){
-const root=document.getElementById("ranking");
-root.innerHTML="";
-artists.forEach((name,i)=>{
-const row=document.createElement("div");
-row.className="artist";
+function render(focusIndex = null) {
 
-const number=document.createElement("div");
-number.className="number";
-number.textContent=i+1;
+root.innerHTML = '';
 
-const input=document.createElement("input");
-input.placeholder="Escribe el nombre del artista...";
-input.value=name;
-input.addEventListener("input",()=>{
-artists[i]=input.value;
+artists.forEach((name, i) => {
+
+const row = document.createElement('div');
+row.className = 'entry';
+
+const rank = document.createElement('div');
+rank.className = 'rank';
+rank.textContent = String(i + 1);
+
+const input = document.createElement('input');
+input.type = 'text';
+input.value = name;
+input.placeholder = 'Nombre del artista...';
+
+input.setAttribute(
+'aria-label',
+`Nombre del artista en el puesto ${i + 1}`
+);
+
+input.addEventListener('input', () => {
+artists[i] = input.value;
 save();
 });
 
-const buttons=document.createElement("div");
-buttons.className="buttons";
+const moves = document.createElement('div');
+moves.className = 'moves';
 
-const up=document.createElement("button");
-up.textContent="↑";
-up.disabled=i===0;
-up.title="Subir artista";
-up.onclick=()=>move(i,i-1);
+const up = document.createElement('button');
+up.type = 'button';
+up.textContent = '↑';
+up.title = 'Subir un puesto';
+up.setAttribute(
+'aria-label',
+`Subir artista del puesto ${i + 1}`
+);
 
-const down=document.createElement("button");
-down.textContent="↓";
-down.disabled=i===9;
-down.title="Bajar artista";
-down.onclick=()=>move(i,i+1);
+up.disabled = i === 0;
+up.addEventListener('click', () => swap(i, i - 1));
 
-buttons.append(up,down);
-row.append(number,input,buttons);
-root.appendChild(row);
+const down = document.createElement('button');
+down.type = 'button';
+down.textContent = '↓';
+down.title = 'Bajar un puesto';
+down.setAttribute(
+'aria-label',
+`Bajar artista del puesto ${i + 1}`
+);
+
+down.disabled = i === 9;
+down.addEventListener('click', () => swap(i, i + 1));
+
+moves.append(up, down);
+row.append(rank, input, moves);
+root.append(row);
+
 });
+
+if (focusIndex !== null) {
+const target = root.querySelectorAll('input')[focusIndex];
+if (target) target.focus();
 }
 
-function move(from,to){
-if(to<0||to>9)return;
-[artists[from],artists[to]]=[artists[to],artists[from]];
+}
+
+function swap(from, to) {
+
+if (to < 0 || to > 9) return;
+
+[artists[from], artists[to]] =
+[artists[to], artists[from]];
+
 save();
-render();
+render(to);
+
 }
 
-function clearRanking(){
-if(!confirm("¿Quieres borrar los 10 artistas?"))return;
-artists=Array(10).fill("");
+document.getElementById('clear').addEventListener('click', () => {
+
+if (!confirm('¿Seguro que quieres borrar los 10 nombres?')) {
+return;
+}
+
+artists = Array(10).fill('');
 save();
-render();
-}
+render(0);
+
+});
 
 render();
+
+})();
 </script>
+
 </body>
 </html>
